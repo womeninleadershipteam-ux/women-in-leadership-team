@@ -17,6 +17,7 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SpeakersIndexRouteImport } from './routes/speakers.index'
 import { Route as EventsIndexRouteImport } from './routes/events.index'
+import { Route as ThanksSlugRouteImport } from './routes/thanks.$slug'
 import { Route as SpeakersSlugRouteImport } from './routes/speakers.$slug'
 import { Route as EventsSlugRouteImport } from './routes/events.$slug'
 
@@ -60,6 +61,11 @@ const EventsIndexRoute = EventsIndexRouteImport.update({
   path: '/events/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ThanksSlugRoute = ThanksSlugRouteImport.update({
+  id: '/thanks/$slug',
+  path: '/thanks/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SpeakersSlugRoute = SpeakersSlugRouteImport.update({
   id: '/speakers/$slug',
   path: '/speakers/$slug',
@@ -80,6 +86,7 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/events/$slug': typeof EventsSlugRoute
   '/speakers/$slug': typeof SpeakersSlugRoute
+  '/thanks/$slug': typeof ThanksSlugRoute
   '/events/': typeof EventsIndexRoute
   '/speakers/': typeof SpeakersIndexRoute
 }
@@ -92,6 +99,7 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/events/$slug': typeof EventsSlugRoute
   '/speakers/$slug': typeof SpeakersSlugRoute
+  '/thanks/$slug': typeof ThanksSlugRoute
   '/events': typeof EventsIndexRoute
   '/speakers': typeof SpeakersIndexRoute
 }
@@ -105,6 +113,7 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/events/$slug': typeof EventsSlugRoute
   '/speakers/$slug': typeof SpeakersSlugRoute
+  '/thanks/$slug': typeof ThanksSlugRoute
   '/events/': typeof EventsIndexRoute
   '/speakers/': typeof SpeakersIndexRoute
 }
@@ -119,6 +128,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/events/$slug'
     | '/speakers/$slug'
+    | '/thanks/$slug'
     | '/events/'
     | '/speakers/'
   fileRoutesByTo: FileRoutesByTo
@@ -131,6 +141,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/events/$slug'
     | '/speakers/$slug'
+    | '/thanks/$slug'
     | '/events'
     | '/speakers'
   id:
@@ -143,6 +154,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/events/$slug'
     | '/speakers/$slug'
+    | '/thanks/$slug'
     | '/events/'
     | '/speakers/'
   fileRoutesById: FileRoutesById
@@ -156,6 +168,7 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   EventsSlugRoute: typeof EventsSlugRoute
   SpeakersSlugRoute: typeof SpeakersSlugRoute
+  ThanksSlugRoute: typeof ThanksSlugRoute
   EventsIndexRoute: typeof EventsIndexRoute
   SpeakersIndexRoute: typeof SpeakersIndexRoute
 }
@@ -218,6 +231,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EventsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/thanks/$slug': {
+      id: '/thanks/$slug'
+      path: '/thanks/$slug'
+      fullPath: '/thanks/$slug'
+      preLoaderRoute: typeof ThanksSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/speakers/$slug': {
       id: '/speakers/$slug'
       path: '/speakers/$slug'
@@ -244,6 +264,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   EventsSlugRoute: EventsSlugRoute,
   SpeakersSlugRoute: SpeakersSlugRoute,
+  ThanksSlugRoute: ThanksSlugRoute,
   EventsIndexRoute: EventsIndexRoute,
   SpeakersIndexRoute: SpeakersIndexRoute,
 }
