@@ -1,6 +1,5 @@
 {
   "buildCommand": "bun run build",
-  "bunVersion": "1.x",
   "framework": null,
   "installCommand": "bun install",
   "outputDirectory": "dist/client",
@@ -8,6 +7,17 @@
     {
       "source": "/(.*)",
       "destination": "/_shell.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/thanks/:slug*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ]
 }
