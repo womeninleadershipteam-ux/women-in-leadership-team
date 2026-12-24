@@ -21,7 +21,7 @@ export function SiteFooter() {
                 'A community for women who lead — and women becoming leaders.'}
             </p>
           </div>
-          <div>
+          <div className="min-w-0">
             <p className="text-xs font-medium uppercase tracking-widest text-brand-ink/60">
               Connect
             </p>
@@ -54,9 +54,10 @@ export function SiteFooter() {
                 <li>
                   <a
                     href={`mailto:${settings.email}`}
-                    className="inline-flex items-center gap-2 text-brand-ink/80 transition-colors hover:text-brand-purple"
+                    className="inline-flex items-start gap-2 text-brand-ink/80 transition-colors hover:text-brand-purple"
                   >
-                    <i className="bx bx-envelope text-base" /> {settings.email}
+                    <i className="bx bx-envelope mt-0.5 shrink-0 text-base" />{' '}
+                    <span className="break-all">{settings.email}</span>
                   </a>
                 </li>
               )}
