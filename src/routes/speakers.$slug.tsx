@@ -70,7 +70,9 @@ export const Route = createFileRoute('/speakers/$slug')({
     <SiteLayout>
       <div className="mx-auto max-w-2xl px-6 py-24 text-center">
         <h1 className="font-display text-3xl text-brand-ink">Something went wrong</h1>
-        <p className="mt-3 text-sm text-brand-ink/60">{error.message}</p>
+        <p className="mt-3 text-sm text-brand-ink/60">
+          {error instanceof Error ? error.message : 'An unexpected error occurred.'}
+        </p>
       </div>
     </SiteLayout>
   ),
