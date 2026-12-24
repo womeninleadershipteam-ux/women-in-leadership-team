@@ -200,6 +200,12 @@
   white-space: nowrap;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .wil-marquee {
+    animation: none;
+  }
+}
+
 /* Rich text written in the admin editor and rendered publicly. */
 .rich-text-content {
   line-height: 1.75;

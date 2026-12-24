@@ -42,70 +42,165 @@ function Year2026Page() {
     { value: String(reflectionQuestions.length).padStart(2, '0'), label: 'Questions' },
     { value: '01', label: 'Community' },
   ];
+  const heroThemes = editions
+    .map((edition) => edition.theme)
+    .filter((theme): theme is string => Boolean(theme));
 
   return (
     <SiteLayout>
       <div className="scroll-smooth">
-        <div className="mx-auto w-full max-w-5xl px-6 pt-10 pb-8 md:pt-16">
-          {/* Hero */}
-          <header className="wil-rise relative">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-brand-purple/[0.07] blur-3xl"
-            />
+        {/* Hero */}
+        <section className="relative overflow-hidden">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-brand-cream via-brand-cream to-brand-sand/45"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-32 right-[-7rem] h-[32rem] w-[32rem] rounded-full bg-brand-purple/10 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-40 left-[-6rem] h-80 w-80 rounded-full bg-brand-clay/15 blur-3xl"
+          />
 
-            <p className="relative inline-flex w-fit items-center gap-2 rounded-full border border-brand-purple/30 bg-brand-purple/5 px-4 py-1.5 text-xs uppercase tracking-widest text-brand-purple">
-              <i className="bx bxs-crown text-sm" aria-hidden="true" />
-              2026 in review
-            </p>
+          <div className="relative mx-auto grid max-w-5xl gap-10 px-6 pt-10 pb-10 md:pt-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-6 lg:pt-16 lg:pb-14">
+            <header className="wil-rise relative">
+              <p className="inline-flex w-fit items-center gap-2 rounded-full border border-brand-purple/30 bg-brand-cream/80 px-4 py-1.5 text-xs uppercase tracking-widest text-brand-purple backdrop-blur-sm">
+                <i className="bx bxs-crown text-sm" aria-hidden="true" />
+                2026 in review
+              </p>
 
-            <h1 className="relative mt-6 max-w-4xl font-display text-[2.75rem] leading-[1.02] text-brand-ink sm:text-6xl lg:text-7xl">
-              Your <span className="font-serif italic text-brand-purple">2026</span> with Women in
-              Leadership
-            </h1>
+              <h1 className="mt-6 max-w-[34rem] font-display text-[2.75rem] leading-[1.02] text-brand-ink sm:text-6xl lg:text-[3.5rem] xl:text-[4rem]">
+                Your <span className="font-serif italic text-brand-purple">2026</span> with Women
+                in Leadership
+              </h1>
 
-            <p className="relative mt-6 max-w-2xl text-lg leading-relaxed text-brand-ink/70 md:text-xl">
-              Eight editions. One community. Thank you for showing up.
-            </p>
+              <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-brand-ink/70 md:text-xl">
+                Eight editions. One community. Thank you for showing up.
+              </p>
 
-            <div className="relative mt-8 flex flex-wrap items-center gap-3">
-              <a
-                href="#editions"
-                className={`group inline-flex items-center gap-2 rounded-full bg-brand-purple px-6 py-3 text-sm font-medium text-white transition-all hover:gap-3 hover:opacity-90 ${focusRing}`}
-              >
-                Explore the editions
-                <i
-                  className="bx bx-down-arrow-alt text-lg transition-transform group-hover:translate-y-0.5"
-                  aria-hidden="true"
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <a
+                  href="#editions"
+                  className={`group inline-flex items-center gap-2 rounded-full bg-brand-purple px-6 py-3 text-sm font-medium text-white transition-all hover:gap-3 hover:opacity-90 ${focusRing}`}
+                >
+                  Explore the editions
+                  <i
+                    className="bx bx-down-arrow-alt text-lg transition-transform group-hover:translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </a>
+                <a
+                  href="#questions"
+                  className={`inline-flex items-center gap-2 rounded-full border border-brand-ink/20 px-6 py-3 text-sm font-medium text-brand-ink transition-colors hover:border-brand-purple hover:text-brand-purple ${focusRing}`}
+                >
+                  Four questions for 2027
+                </a>
+              </div>
+
+              <div className="mt-10 grid max-w-lg grid-cols-3 border-t border-border/60 pt-6">
+                {stats.map((stat, index) => (
+                  <div
+                    key={stat.label}
+                    className={index > 0 ? 'border-l border-border/50 pl-5 sm:pl-6' : ''}
+                  >
+                    <p className="font-display text-3xl leading-none text-brand-ink md:text-4xl">
+                      {stat.value}
+                    </p>
+                    <p className="mt-2 text-[0.68rem] font-medium uppercase tracking-[0.2em] text-brand-ink/50">
+                      {stat.label}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </header>
+
+            {/* Edition flyer fan */}
+            <div className="wil-rise wil-rise-delay-2 relative mx-auto flex h-[300px] w-full max-w-[340px] items-center justify-center sm:h-[360px] sm:max-w-[380px] lg:h-[400px] lg:max-w-none">
+              <div
+                aria-hidden="true"
+                className="absolute h-[76%] w-[76%] rounded-full bg-brand-purple/[0.08]"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute h-[94%] w-[94%] rounded-full border border-dashed border-brand-purple/25"
+              />
+
+              <figure className="absolute left-0 top-1/2 z-0 w-[40%] -translate-y-1/2 -rotate-[9deg] overflow-hidden rounded-2xl border-[5px] border-card bg-card shadow-xl ring-1 ring-border/60 transition-transform duration-500 hover:-rotate-[6deg] sm:left-[2%]">
+                <img
+                  src="/flyers/wil-5-0.jpg"
+                  alt="Women in Leadership 5.0 flyer — Leading Through Change"
+                  width={1200}
+                  height={1500}
+                  className="block h-auto w-full"
                 />
-              </a>
-              <a
-                href="#questions"
-                className={`inline-flex items-center gap-2 rounded-full border border-brand-ink/20 px-6 py-3 text-sm font-medium text-brand-ink transition-colors hover:border-brand-purple hover:text-brand-purple ${focusRing}`}
-              >
-                Four questions for 2027
-              </a>
-            </div>
+              </figure>
 
-            <div className="relative mt-12 grid max-w-xl grid-cols-3 gap-6 border-t border-border/60 pt-6">
-              {stats.map((stat) => (
-                <div key={stat.label}>
-                  <p className="font-display text-3xl leading-none text-brand-ink md:text-4xl">
-                    {stat.value}
+              <figure className="absolute right-0 top-1/2 z-0 w-[40%] -translate-y-1/2 rotate-[9deg] overflow-hidden rounded-2xl border-[5px] border-card bg-card shadow-xl ring-1 ring-border/60 transition-transform duration-500 hover:rotate-[6deg] sm:right-[2%]">
+                <img
+                  src="/flyers/wil-6-0.jpg"
+                  alt="Women in Leadership 6.0 flyer — Understanding The Leadership Mandate"
+                  width={1200}
+                  height={1500}
+                  className="block h-auto w-full"
+                />
+              </figure>
+
+              <figure className="relative z-10 w-[46%] rotate-[2deg] overflow-hidden rounded-2xl border-[5px] border-card bg-card shadow-2xl ring-1 ring-border/60 transition-transform duration-500 hover:rotate-0">
+                <img
+                  src="/flyers/wil-7-0.jpg"
+                  alt="Women in Leadership 7.0 flyer — Building Lasting Influence"
+                  width={1200}
+                  height={1500}
+                  className="block h-auto w-full"
+                />
+              </figure>
+
+              <div className="absolute -bottom-1 right-0 z-20 flex h-24 w-24 -rotate-6 items-center justify-center rounded-full bg-brand-purple text-white shadow-xl ring-4 ring-brand-cream sm:right-[2%] sm:h-28 sm:w-28 lg:right-0">
+                <div className="text-center leading-none">
+                  <p className="font-serif text-4xl italic leading-none">8</p>
+                  <p className="mt-1 text-[0.58rem] font-semibold uppercase tracking-[0.18em] text-white/80">
+                    editions
                   </p>
-                  <p className="mt-2 text-[0.68rem] font-medium uppercase tracking-[0.2em] text-brand-ink/50">
-                    {stat.label}
-                  </p>
+                </div>
+              </div>
+
+              <div className="absolute left-0 top-[6%] z-20 -rotate-[5deg] rounded-full border border-brand-purple/20 bg-brand-cream/95 px-3.5 py-1.5 text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-brand-purple shadow-sm sm:left-[3%]">
+                May — Dec 2026
+              </div>
+            </div>
+          </div>
+
+          {/* Theme ticker */}
+          <div
+            aria-hidden="true"
+            className="relative overflow-hidden border-y border-border/40 bg-brand-cream/70 py-3"
+          >
+            <div
+              className="wil-marquee font-serif text-lg italic text-brand-ink/70 md:text-xl"
+              style={{ animationDuration: '44s' }}
+            >
+              {[0, 1].map((copy) => (
+                <div key={copy} className="flex shrink-0 items-center">
+                  {heroThemes.map((theme, index) => (
+                    <span key={`${copy}-${index}-${theme}`} className="flex items-center">
+                      <span className="px-5">{theme}</span>
+                      <i className="bx bxs-crown text-sm text-brand-purple/60" />
+                    </span>
+                  ))}
                 </div>
               ))}
             </div>
-          </header>
+          </div>
+        </section>
 
+        <div className="mx-auto w-full max-w-5xl px-6 pb-8">
           {/* The year in editions */}
           <section
             id="editions"
             aria-labelledby="editions-heading"
-            className="mt-20 scroll-mt-28 border-t border-border/50 pt-12 md:mt-24 md:pt-16"
+            className="mt-12 scroll-mt-28 md:mt-16"
           >
             <div className="max-w-2xl">
               <p className="text-xs uppercase tracking-[0.25em] text-brand-purple">
