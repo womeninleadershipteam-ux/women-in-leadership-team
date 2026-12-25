@@ -10,6 +10,6 @@ export const year2026Config: {
   /** WIL 9.0 date, e.g. "January 2027". Falls back to the Instagram line when empty. */
   wil9Date: string;
 } = {
-  reflectionCardUrl: '',
+  reflectionCardUrl: '/cards/reflection-2027.png',
   wil9Date: '',
 };
